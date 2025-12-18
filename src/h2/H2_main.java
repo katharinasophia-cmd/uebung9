@@ -2,48 +2,47 @@ package h2;
 
 public class H2_main {
 
-	    public static void main(String[] args) {
+    public static void main(String[] args) {
 
-	        // Busse erstellen
-	        Bus bus1 = new Bus();
-	        Bus bus2 = new Bus();
+        // Bus A und Bus B erzeugen
+        Bus busA = new Bus();
+        Bus busB = new Bus();
 
-	        // Passagiere erstellen
-	        Passenger p1 = new Passenger("Anna", 2, false);
-	        Passenger p2 = new Passenger("Ben", 1, false);
-	        Passenger p3 = new Passenger("Clara", 3, true);
-	        Passenger p4 = new Passenger("David", 1, true);
+        // Passagiere erzeugen
+        Passenger anna = new Passenger("Anna", 2, true);
+        Passenger ben = new Passenger("Ben", 3, true);
+        Passenger clara = new Passenger("Clara", 1, true);
 
-	        // Passagiere steigen in Bus 1 ein
-	        bus1.enterBus(p1);
-	        bus1.enterBus(p2);
-	        bus1.enterBus(p3);
+        // Passagiere in Bus A einsteigen lassen
+        busA.enterBus(anna);
+        busA.enterBus(ben);
+        busA.enterBus(clara);
 
-	        System.out.println("Start: Bus 1 hat " + bus1.passengers.size() + " Passagiere");
+        // Vor dem Umsteigen
+        System.out.println("Vor dem Umsteigen:");
+        printBus("Bus A", busA);
+        printBus("Bus B", busB);
 
-	        // Erste Haltestelle
-	        bus1.nextStop();
-	        System.out.println("Nach 1. Halt: Bus 1 hat " + bus1.passengers.size() + " Passagiere");
+        // Anna und Clara steigen um
+        String[] umsteiger = {"Anna", "Clara"};
+        busA.transferPassengers(busB, umsteiger);
 
-	        // Kontrolle ohne Ticket
-	        System.out.println("Kontrolle ohne Ticket:");
-	        System.out.println("Rausgeworfen: " + bus1.findPassengersWithoutTickets().size());
-	        System.out.println("Bus 1 jetzt: " + bus1.passengers.size());
+        // Nach dem Umsteigen
+        System.out.println("\nNach dem Umsteigen:");
+        printBus("Bus A", busA);
+        printBus("Bus B", busB);
+    }
 
-	        // Zweite Haltestelle mit neuem Passagier
-	        Passenger[] boarding = { p4 };
-	        bus1.nextStop(boarding);
-	        System.out.println("Nach 2. Halt: Bus 1 hat " + bus1.passengers.size() + " Passagiere");
-
-	        // Umsteigen von Bus 1 zu Bus 2
-	        String[] umsteiger = { "Anna", "David" };
-	        bus1.transferPassengers(bus2, umsteiger);
-
-	        System.out.println("Nach Umsteigen:");
-	        System.out.println("Bus 1: " + bus1.passengers.size() + " Passagiere");
-	        System.out.println("Bus 2: " + bus2.passengers.size() + " Passagiere");
-	    }
-	}
-
-
+    private static void printBus(String name, Bus bus) {
+        System.out.print(name + ": ");
+        if (bus.passengers.isEmpty()) {
+            System.out.println("leer");
+        } else {
+            for (Passenger p : bus.passengers) {
+                System.out.print(p.name + " ");
+            }
+            System.out.println();
+        }
+    }
+}
 

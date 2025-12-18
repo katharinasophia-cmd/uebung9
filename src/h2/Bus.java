@@ -56,7 +56,7 @@ public class Bus {
 
 	public void transferPassengers(Bus otherBus, String[] passengerNames) {
 
-		for (int i = passengers.size() - 1; i >= 0; i--) {
+		for (int i = 0; i <passengers.size(); i++) {
 			Passenger p = passengers.get(i);
 
 			for (int j = 0; j < passengerNames.length; j++) {
